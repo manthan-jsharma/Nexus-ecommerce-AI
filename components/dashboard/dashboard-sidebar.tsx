@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import Link from "next/link"
+import Link from "next/link";
 import {
   LayoutDashboard,
   Megaphone,
@@ -16,12 +16,17 @@ import {
   Zap,
   Phone,
   Palette,
-} from "lucide-react"
-import { cn } from "@/lib/utils"
-import type { DashboardView } from "@/app/dashboard/page"
-import { useModal } from "./modals/modal-provider"
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { DashboardView } from "@/app/dashboard/page";
+import { useModal } from "./modals/modal-provider";
 
-const navItems: { icon: typeof LayoutDashboard; label: string; view: DashboardView; badge?: string }[] = [
+const navItems: {
+  icon: typeof LayoutDashboard;
+  label: string;
+  view: DashboardView;
+  badge?: string;
+}[] = [
   { icon: LayoutDashboard, label: "Overview", view: "overview" },
   { icon: Megaphone, label: "AI Ads", view: "ads", badge: "3" },
   { icon: Sparkles, label: "Personalization", view: "personalization" },
@@ -32,23 +37,28 @@ const navItems: { icon: typeof LayoutDashboard; label: string; view: DashboardVi
   { icon: BarChart3, label: "Analytics", view: "analytics" },
   { icon: Package, label: "Products", view: "products" },
   { icon: Zap, label: "Automations", view: "automations" },
-]
+];
 
 interface DashboardSidebarProps {
-  isOpen: boolean
-  onToggle: () => void
-  activeView: DashboardView
-  onViewChange: (view: DashboardView) => void
+  isOpen: boolean;
+  onToggle: () => void;
+  activeView: DashboardView;
+  onViewChange: (view: DashboardView) => void;
 }
 
-export function DashboardSidebar({ isOpen, onToggle, activeView, onViewChange }: DashboardSidebarProps) {
-  const { openModal } = useModal()
+export function DashboardSidebar({
+  isOpen,
+  onToggle,
+  activeView,
+  onViewChange,
+}: DashboardSidebarProps) {
+  const { openModal } = useModal();
 
   return (
     <aside
       className={cn(
         "h-screen bg-sidebar/80 backdrop-blur-xl border-r border-sidebar-border flex flex-col transition-all duration-300 sticky top-0",
-        isOpen ? "w-64" : "w-20",
+        isOpen ? "w-64" : "w-20"
       )}
     >
       {/* Header */}
@@ -67,7 +77,12 @@ export function DashboardSidebar({ isOpen, onToggle, activeView, onViewChange }:
           onClick={onToggle}
           className="w-8 h-8 rounded-lg bg-sidebar-accent flex items-center justify-center text-sidebar-foreground hover:bg-sidebar-accent/80 transition-colors"
         >
-          <ChevronLeft className={cn("w-4 h-4 transition-transform", !isOpen && "rotate-180")} />
+          <ChevronLeft
+            className={cn(
+              "w-4 h-4 transition-transform",
+              !isOpen && "rotate-180"
+            )}
+          />
         </button>
       </div>
 
@@ -81,7 +96,7 @@ export function DashboardSidebar({ isOpen, onToggle, activeView, onViewChange }:
               "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all group relative",
               activeView === item.view
                 ? "text-sidebar-primary-foreground"
-                : "text-sidebar-foreground hover:bg-sidebar-accent",
+                : "text-sidebar-foreground hover:bg-sidebar-accent"
             )}
           >
             {activeView === item.view && (
@@ -96,10 +111,17 @@ export function DashboardSidebar({ isOpen, onToggle, activeView, onViewChange }:
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
               </div>
             )}
-            <item.icon className={cn("w-5 h-5 shrink-0 relative z-10", activeView === item.view && "text-accent")} />
+            <item.icon
+              className={cn(
+                "w-5 h-5 shrink-0 relative z-10",
+                activeView === item.view && "text-accent"
+              )}
+            />
             {isOpen && (
               <>
-                <span className="flex-1 text-sm font-medium text-left relative z-10">{item.label}</span>
+                <span className="flex-1 text-sm font-medium text-left relative z-10">
+                  {item.label}
+                </span>
                 {item.badge && (
                   <span
                     className={cn(
@@ -107,8 +129,8 @@ export function DashboardSidebar({ isOpen, onToggle, activeView, onViewChange }:
                       item.badge === "Live"
                         ? "bg-green-500/20 text-green-400"
                         : item.badge === "New"
-                          ? "bg-accent/20 text-accent"
-                          : "bg-sidebar-accent text-sidebar-accent-foreground",
+                        ? "bg-accent/20 text-accent"
+                        : "bg-sidebar-accent text-sidebar-accent-foreground"
                     )}
                   >
                     {item.badge}
@@ -138,7 +160,9 @@ export function DashboardSidebar({ isOpen, onToggle, activeView, onViewChange }:
         </button>
         <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent transition-colors">
           <HelpCircle className="w-5 h-5 shrink-0" />
-          {isOpen && <span className="text-sm font-medium">Help & Support</span>}
+          {isOpen && (
+            <span className="text-sm font-medium">Help & Support</span>
+          )}
         </button>
 
         {/* User Profile */}
@@ -149,13 +173,17 @@ export function DashboardSidebar({ isOpen, onToggle, activeView, onViewChange }:
                 ST
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-sidebar-foreground truncate">Steve Tan</p>
-                <p className="text-xs text-muted-foreground truncate">steve@brand.com</p>
+                <p className="text-sm font-medium text-sidebar-foreground truncate">
+                  luke belmar
+                </p>
+                <p className="text-xs text-muted-foreground truncate">
+                  luke@brand.com
+                </p>
               </div>
             </div>
           </div>
         )}
       </div>
     </aside>
-  )
+  );
 }
